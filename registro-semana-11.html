@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 11 | Torrador de café automatizado</title>
+<meta name="description" content="Registro da 11ª semana do projeto: controle da torra por RoR constante, por que o controle direto do RoR foi abandonado e o resultado da primeira torra de café.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="progresso"></div>
+
+<nav class="nav solido">
+  <a class="marca" href="./index.html">Torrador</a>
+  <div class="links">
+    <a href="./index.html">Início</a>
+    <a href="./blog.html" aria-current="page">Registros</a>
+    <a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a>
+  </div>
+</nav>
+
+<main class="wrap artigo">
+  <article>
+    <p class="rotulo rev">Registro · Semana 11 · <time datetime="2026-11-25">25 de novembro de 2026</time></p>
+    <h1 class="display rev d1">RoR constante e a primeira torra de café</h1>
+    <p class="meta rev d2">Controle: rampa de temperatura ancorada na carga</p>
+
+    <figure class="capa rev d2">
+      <img src="./img/torra-ror-constante.svg" alt="Gráfico da primeira torra de café: temperatura seguindo a rampa de 10 °C/min" width="1200" height="700">
+    </figure>
+
+    <div class="rev d3">
+      <p>Definimos como a rotina controla a fase de torra. O parâmetro da torra é a taxa de subida da temperatura do grão (RoR, em °C por minuto), mantida constante até a temperatura final. Não há tempo de torra, e o controle não pode depender da temperatura de partida, porque ela cai quando o café frio entra na câmara.</p>
+
+      <h2>Controlar o RoR diretamente não funcionou</h2>
+      <p>A primeira tentativa foi medir o RoR (a inclinação da temperatura nos últimos 30 segundos) e controlar a potência por ele. Como essa medida é uma média, ela chega com cerca de 15 segundos de atraso, enquanto a pipoqueira responde em poucos segundos. O resultado foi a potência oscilando entre 0 e 100 %.</p>
+
+      <h2>Uma rampa de temperatura</h2>
+      <p>A solução foi transformar o RoR em uma rampa: no momento da carga, o alvo do controlador começa na temperatura atual do grão e sobe exatamente na taxa configurada. O PID segue o alvo pela temperatura, que é medida sem atraso. O alvo nunca fica mais que 10 °C à frente do grão, de modo que a queda provocada pela carga não é "recuperada" depois: a rampa simplesmente recomeça de onde o grão está.</p>
+
+      <h2>A primeira torra</h2>
+      <p>Na primeira torra de café, com alvo de 10 °C/min até 160 °C, a taxa média medida foi de 10,3 °C/min, com o grão a pouco mais de 1 °C da rampa, e a temperatura final foi alcançada em cerca de 7 minutos. O café ficou muito bom.</p>
+
+      <h2>O que ficou evidente</h2>
+      <p>Perto de 160 °C a resistência já trabalha quase em 100 %: com o motor a cerca de 23 V, o fluxo de ar é grande e leva o calor embora. Para torras mais escuras será preciso reduzir o ar. Também percebemos que, pela posição, o termopar mede um pouco abaixo da temperatura real dos grãos.</p>
+    </div>
+  </article>
+</main>
+
+<section class="cta" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="rev"><a class="btn" href="./blog.html">← Voltar aos registros</a></div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <h5>O projeto</h5>
+        <p style="margin:0;max-width:34ch">Torrador de café de bancada instrumentado, desenvolvido na disciplina Oficina de Integração (ELE41), Engenharia Eletrônica, UTFPR Campus Curitiba.</p>
+      </div>
+      <div>
+        <h5>Equipe</h5>
+        <ul>
+          <li>Pedro Henrique Taschetto de Souza</li>
+          <li>Luiz Alberto Martins Prust</li>
+          <li>João Victor de Oliveira</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./blog.html">Registros</a></li>
+          <li><a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./js/main.js" defer></script>
+</body>
+</html>
