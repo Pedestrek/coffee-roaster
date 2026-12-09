@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 06 | Torrador de café automatizado</title>
+<meta name="description" content="Registro da sexta semana do projeto: descoberta do motor de corrente contínua, projeto das duas placas e intertravamento elétrico entre motor e resistência.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="progresso"></div>
+
+<nav class="nav solido">
+  <a class="marca" href="./index.html">Torrador</a>
+  <div class="links">
+    <a href="./index.html">Início</a>
+    <a href="./blog.html" aria-current="page">Registros</a>
+    <a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a>
+  </div>
+</nav>
+
+<main class="wrap artigo">
+  <article>
+    <p class="rotulo rev">Registro · Semana 06</p>
+    <h1 class="display rev d1">O esquema definitivo e um motor que não era o que pensávamos</h1>
+    <p class="meta rev d2">Esquemas: placa da caixa, placa da pipoqueira e intertravamento</p>
+
+    <figure class="capa rev d2">
+      <img src="./img/esquema-ligacoes.jpeg" alt="Diagrama de ligações do torrador: plugue, caixa com fonte e placa de potência, e pipoqueira com a placa de controle" width="1599" height="1075">
+    </figure>
+
+    <div class="rev d3">
+      <p>Com os componentes em mãos, fechamos o esquema elétrico definitivo do torrador. Foi nessa etapa que a caracterização da pipoqueira mudou o projeto: o motor do ventilador não é um motor universal em corrente alternada, como tínhamos suposto no planejamento, mas um pequeno motor de corrente contínua. Na versão de fábrica ele é alimentado por uma derivação da própria espiral da resistência, retificada por uma ponte de diodos. É por isso que, no aparelho original, ventilador e resistência não podem ser separados: a tensão do motor é a queda de tensão sobre um trecho da resistência.</p>
+
+      <h2>O que mudou no motor</h2>
+      <p>Desligamos o motor da espiral e passamos a alimentá-lo por uma fonte própria de 24 V, comandada por relé. Com isso o controle por ângulo de fase, que tínhamos previsto para o ventilador, deixou de ser necessário. Era a parte do projeto mais sensível a ruído e a temporização, e o circuito ficou mais simples e mais seguro.</p>
+
+      <h2>Duas placas, separadas pela tensão</h2>
+      <p>O circuito foi dividido em duas placas. A placa da caixa fica em uma caixa plástica fechada, fora da pipoqueira, e concentra tudo o que está ligado à rede de 127 V: fusível, varistor, fonte de 24 V e o acionamento da resistência, feito por um TRIAC BTA41 disparado por um MOC3043, que só comuta na passagem por zero. A placa da pipoqueira fica na base do aparelho, ao redor do motor, e só tem baixa tensão: o ESP32-C3, o conversor do termopar, o módulo de relés, o regulador de 5 V e um buzzer.</p>
+
+      <figure class="galeria-2">
+        <img src="./img/esquema-caixa.jpeg" alt="Mapa de montagem da placa da caixa, com a divisa entre baixa tensão e rede" width="1358" height="1600" loading="lazy">
+        <img src="./img/esquema-placa-pipoqueira.jpeg" alt="Mapa de montagem da placa da pipoqueira, com o ESP32-C3 ao redor do motor" width="1543" height="1599" loading="lazy">
+      </figure>
+
+      <h2>A resistência não liga sem o motor</h2>
+      <p>A decisão mais importante desta etapa foi o intertravamento em hardware. O LED do MOC3043 e a bobina do relé que fecha a fase da resistência são alimentados pela mesma saída do relé que liga o motor. Sem o motor alimentado, a resistência não tem como ser energizada, mesmo que o software erre. A mesma linha volta para o microcontrolador por um divisor de tensão, para que o firmware confirme que o motor está de fato ligado. O fusível térmico e o termostato originais da pipoqueira continuam em série com a resistência.</p>
+
+      <h2>Próximo passo</h2>
+      <p>Adaptar o firmware às novas placas e desenvolver a rotina de torra automática.</p>
+    </div>
+  </article>
+</main>
+
+<section class="cta" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="rev"><a class="btn" href="./blog.html">← Voltar aos registros</a></div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <h5>O projeto</h5>
+        <p style="margin:0;max-width:34ch">Torrador de café de bancada instrumentado, desenvolvido na disciplina Oficina de Integração (ELE41), Engenharia Eletrônica, UTFPR Campus Curitiba.</p>
+      </div>
+      <div>
+        <h5>Equipe</h5>
+        <ul>
+          <li>Pedro Henrique Taschetto de Souza</li>
+          <li>Luiz Alberto Martins Prust</li>
+          <li>João Victor de Oliveira</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./blog.html">Registros</a></li>
+          <li><a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./js/main.js" defer></script>
+</body>
+</html>
