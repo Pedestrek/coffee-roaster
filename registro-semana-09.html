@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 09 | Torrador de café automatizado</title>
+<meta name="description" content="Registro da nona semana do projeto: revisão de desempenho do firmware, controle em tarefa própria, servidor web assíncrono e Wi-Fi estável durante a torra.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="progresso"></div>
+
+<nav class="nav solido">
+  <a class="marca" href="./index.html">Torrador</a>
+  <div class="links">
+    <a href="./index.html">Início</a>
+    <a href="./blog.html" aria-current="page">Registros</a>
+    <a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a>
+  </div>
+</nav>
+
+<main class="wrap artigo">
+  <article>
+    <p class="rotulo rev">Registro · Semana 09 · <time datetime="2026-11-11">11 de novembro de 2026</time></p>
+    <h1 class="display rev d1">Um núcleo só: desempenho e Wi-Fi estável</h1>
+    <p class="meta rev d2">Firmware: tarefas separadas, servidor assíncrono e rede confiável</p>
+
+    <figure class="capa rev d2">
+      <img src="./img/esquema-ligacoes.jpeg" alt="Diagrama de ligações do torrador" width="1599" height="1075">
+    </figure>
+
+    <div class="rev d3">
+      <p>Com o torrador funcionando, apareceu o problema seguinte: a página ficava lenta, às vezes parava de responder, e a conexão caía justamente durante o aquecimento. O ESP32-C3 tem um único núcleo, e ele precisa dividir o tempo entre ler o termopar, controlar a resistência e atender o celular. Dividimos a revisão do firmware por aspectos (temporização do controle, servidor web, uso de memória, Wi-Fi) para achar onde o tempo estava indo.</p>
+
+      <h2>O controle não espera a página</h2>
+      <p>O controle passou a rodar em uma tarefa própria do sistema operacional da placa, com prioridade maior e período fixo de 5 ms, vigiada pelo watchdog. O servidor web foi trocado por uma versão assíncrona, que atende as requisições sem travar o restante do programa. Assim, um celular com sinal fraco pode atrasar a página, mas não atrasa mais a resistência.</p>
+
+      <h2>Menos dados pela rede</h2>
+      <p>A página agora fica guardada já comprimida na memória da placa e o navegador só a baixa de novo quando ela muda. O registro da torra é enviado em blocos, e a última torra é gravada na memória flash aos poucos, sem segurar o controle. Também avaliamos trocar de framework, mas concluímos que o problema era a organização do programa, e não a plataforma.</p>
+
+      <h2>Wi-Fi que não cai na torra</h2>
+      <p>A rede própria do torrador perdia a conexão quando a resistência estava ligada. Testamos potências de transmissão e canais diferentes: com potência baixa a conexão nem se completava, e com a padrão ela caía durante o aquecimento. A configuração final usa potência intermediária, sem economia de energia no rádio, e a placa se conecta ao roteador do local. A rede própria continua existindo como reserva, caso o roteador não esteja disponível. Em um teste longo, foi uma falha a cada cerca de 550 requisições.</p>
+
+      <h2>Próximo passo</h2>
+      <p>Com a comunicação confiável, voltar para o controle: medir corretamente a tensão do motor e fazer o pré-aquecimento chegar no alvo.</p>
+    </div>
+  </article>
+</main>
+
+<section class="cta" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="rev"><a class="btn" href="./blog.html">← Voltar aos registros</a></div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <h5>O projeto</h5>
+        <p style="margin:0;max-width:34ch">Torrador de café de bancada instrumentado, desenvolvido na disciplina Oficina de Integração (ELE41), Engenharia Eletrônica, UTFPR Campus Curitiba.</p>
+      </div>
+      <div>
+        <h5>Equipe</h5>
+        <ul>
+          <li>Pedro Henrique Taschetto de Souza</li>
+          <li>Luiz Alberto Martins Prust</li>
+          <li>João Victor de Oliveira</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./blog.html">Registros</a></li>
+          <li><a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./js/main.js" defer></script>
+</body>
+</html>

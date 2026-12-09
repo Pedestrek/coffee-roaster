@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 12 | Torrador de café automatizado</title>
+<meta name="description" content="Registro da 12ª semana do projeto: correção do registro da torra, filtro de mediana no termopar e o ruído que aparece acima de 130 °C.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="progresso"></div>
+
+<nav class="nav solido">
+  <a class="marca" href="./index.html">Torrador</a>
+  <div class="links">
+    <a href="./index.html">Início</a>
+    <a href="./blog.html" aria-current="page">Registros</a>
+    <a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a>
+  </div>
+</nav>
+
+<main class="wrap artigo">
+  <article>
+    <p class="rotulo rev">Registro · Semana 12 · <time datetime="2026-12-02">2 de dezembro de 2026</time></p>
+    <h1 class="display rev d1">Dados que somem e leituras que pulam</h1>
+    <p class="meta rev d2">Testes: registro da torra, filtro do termopar e ruído em alta temperatura</p>
+
+    <figure class="capa rev d2">
+      <img src="./img/torra-ruido-termopar.svg" alt="Gráfico de uma torra com a leitura do termopar instável acima de 135 °C" width="1200" height="700">
+    </figure>
+
+    <div class="rev d3">
+      <p>Fizemos mais torras para repetir o resultado, e duas coisas apareceram.</p>
+
+      <h2>Uma torra com dois pontos</h2>
+      <p>Uma das torras terminou com o registro contendo só dois pontos, o início e o fim. A causa estava em uma conta de tempo: quando a carga é detectada automaticamente, a torra começa no meio de um ciclo do controle, alguns milissegundos depois do instante que o ciclo usa como "agora". A diferença negativa virava um número enorme, e todos os pontos seguintes sobrescreviam o anterior. A conta passou a considerar o sinal. Os dados daquela torra foram recuperados em parte pelo histórico que a própria página guarda.</p>
+
+      <h2>Saltos na leitura</h2>
+      <p>Acima de uns 125 °C, a leitura do termopar passou a ter saltos isolados de 5 a 20 °C, e o PID reagia a cada um deles. A leitura usada agora é a mediana das últimas cinco medidas (1,5 segundo), que descarta até dois saltos seguidos e atrasa a leitura em apenas cerca de 0,6 segundo. Aplicado aos dados da torra anterior, o maior salto entre leituras caiu de 23,5 °C para 5 °C.</p>
+
+      <h2>Quando o filtro não basta</h2>
+      <p>Na torra seguinte, com temperatura final de 170 °C, a leitura ficou estável até cerca de 135 °C e depois passou a variar de 10 a 20 °C mesmo filtrada, porque mais da metade das medidas estava errada. A torra foi encerrada em torno de 143 °C. Como o problema começa sempre na mesma faixa de temperatura, suspeitamos de algo esquentando perto do termopar: a isolação do cabo, o contato da ponta com partes metálicas ou interferência da resistência. As próximas ações são revisar o cabo e a fixação da sonda, afastar os fios do termopar dos fios da rede e colocar um capacitor de 10 nF entre os terminais do termopar, como recomenda o fabricante do conversor.</p>
+
+      <h2>Próximo passo</h2>
+      <p>Permitir mudar o RoR durante a torra e continuar as torras de teste.</p>
+    </div>
+  </article>
+</main>
+
+<section class="cta" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="rev"><a class="btn" href="./blog.html">← Voltar aos registros</a></div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <h5>O projeto</h5>
+        <p style="margin:0;max-width:34ch">Torrador de café de bancada instrumentado, desenvolvido na disciplina Oficina de Integração (ELE41), Engenharia Eletrônica, UTFPR Campus Curitiba.</p>
+      </div>
+      <div>
+        <h5>Equipe</h5>
+        <ul>
+          <li>Pedro Henrique Taschetto de Souza</li>
+          <li>Luiz Alberto Martins Prust</li>
+          <li>João Victor de Oliveira</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./blog.html">Registros</a></li>
+          <li><a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./js/main.js" defer></script>
+</body>
+</html>

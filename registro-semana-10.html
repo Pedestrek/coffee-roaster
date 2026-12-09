@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 10 | Torrador de café automatizado</title>
+<meta name="description" content="Registro da décima semana do projeto: diagnóstico da leitura de tensão do motor, histerese no resfriamento e pré-aquecimento chegando ao alvo.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="progresso"></div>
+
+<nav class="nav solido">
+  <a class="marca" href="./index.html">Torrador</a>
+  <div class="links">
+    <a href="./index.html">Início</a>
+    <a href="./blog.html" aria-current="page">Registros</a>
+    <a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a>
+  </div>
+</nav>
+
+<main class="wrap artigo">
+  <article>
+    <p class="rotulo rev">Registro · Semana 10 · <time datetime="2026-11-18">18 de novembro de 2026</time></p>
+    <h1 class="display rev d1">Dois resistores trocados e um pré-aquecimento que não chegava</h1>
+    <p class="meta rev d2">Testes: tensão do motor, resfriamento e pré-aquecimento</p>
+
+    <figure class="capa rev d2">
+      <img src="./img/esquema-placa-pipoqueira.jpeg" alt="Esquema da placa da pipoqueira" width="1600" height="1580">
+    </figure>
+
+    <div class="rev d3">
+      <p>Esta semana foi de testes de aquecimento com o firmware completo, e cada teste mostrou um detalhe a corrigir.</p>
+
+      <h2>A tensão do motor sempre no máximo</h2>
+      <p>O firmware confirma que o motor está ligado lendo a tensão da sua alimentação por um divisor resistivo. A leitura, porém, ficava parada em cerca de 3 V no pino do microcontrolador, o limite do conversor. Pela foto da placa identificamos que os dois resistores do divisor tinham sido montados em posições trocadas, de modo que o pino recebia quase toda a tensão em vez de um décimo dela. Com os resistores no lugar certo, a leitura passou a mostrar os 22,6 V reais do motor.</p>
+
+      <h2>Motor ligando e desligando no fim</h2>
+      <p>Ao final da torra, o motor continua ligado até o café esfriar. Perto do limite de temperatura, a leitura oscilava em torno dele e o motor ligava e desligava algumas vezes antes de parar. Colocamos uma histerese: o resfriamento é obrigatório acima de 60 °C e só termina depois que a temperatura fica abaixo de 50 °C por 5 segundos seguidos.</p>
+
+      <h2>Uma trava que disparava sem motivo</h2>
+      <p>Uma das travas de segurança desliga a resistência se ela ficar muito tempo em potência alta sem a temperatura subir, o que indicaria o termopar fora do lugar. Com a câmara tampada e vazia, a temperatura estabiliza naturalmente em torno de 130 °C, e a trava disparava. Ela passou a valer só abaixo de 100 °C, onde uma temperatura parada realmente indica problema.</p>
+
+      <h2>O pré-aquecimento não chegava</h2>
+      <p>No modo automático, o PID começava com a parte integral em zero e reduzia a potência ao se aproximar do alvo, de modo que a temperatura ficava minutos abaixo dele. A solução foi pré-aquecer em potência máxima até perto do alvo e só então entregar ao PID, já partindo de uma potência próxima da necessária para manter a temperatura.</p>
+
+      <h2>Próximo passo</h2>
+      <p>Definir como a rotina controla a fase de torra e fazer a primeira torra de café.</p>
+    </div>
+  </article>
+</main>
+
+<section class="cta" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="rev"><a class="btn" href="./blog.html">← Voltar aos registros</a></div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <h5>O projeto</h5>
+        <p style="margin:0;max-width:34ch">Torrador de café de bancada instrumentado, desenvolvido na disciplina Oficina de Integração (ELE41), Engenharia Eletrônica, UTFPR Campus Curitiba.</p>
+      </div>
+      <div>
+        <h5>Equipe</h5>
+        <ul>
+          <li>Pedro Henrique Taschetto de Souza</li>
+          <li>Luiz Alberto Martins Prust</li>
+          <li>João Victor de Oliveira</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./blog.html">Registros</a></li>
+          <li><a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./js/main.js" defer></script>
+</body>
+</html>
