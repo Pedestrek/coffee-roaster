@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 07 | Torrador de café automatizado</title>
+<meta name="description" content="Registro da sétima semana do projeto: firmware do ESP32, interface web, modo só registro, rotina de torra automática e travas de segurança.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="progresso"></div>
+
+<nav class="nav solido">
+  <a class="marca" href="./index.html">Torrador</a>
+  <div class="links">
+    <a href="./index.html">Início</a>
+    <a href="./blog.html" aria-current="page">Registros</a>
+    <a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a>
+  </div>
+</nav>
+
+<main class="wrap artigo">
+  <article>
+    <p class="rotulo rev">Registro · Semana 07</p>
+    <h1 class="display rev d1">O firmware que faz a torra sozinho</h1>
+    <p class="meta rev d2">Programação: firmware, interface web e rotina de torra</p>
+
+    <figure class="capa rev d2">
+      <img src="./img/pipoqueira.jpg" alt="Pipoqueira elétrica, base do torrador" width="1200" height="900">
+    </figure>
+
+    <div class="rev d3">
+      <p>Enquanto as placas eram montadas, o software avançou. O firmware roda no ESP32 e faz três coisas ao mesmo tempo: lê o termopar, controla o motor e a resistência e serve uma página web que funciona em qualquer navegador, do celular ou do computador, sem instalar nada.</p>
+
+      <h2>Medir antes de controlar</h2>
+      <p>Antes de ligar a eletrônica de potência, criamos um modo só de registro: o firmware apenas lê e grava a temperatura, e a pipoqueira é ligada pelo próprio botão. Com ele validamos a leitura do termopar, o gráfico e a exportação dos dados em torras reais, sem arriscar nada. Foi assim que descobrimos que o módulo comprado usava o MAX6675, e não o MAX31855 previsto, e que lido no formato errado ele marcava o dobro da temperatura.</p>
+
+      <h2>A página</h2>
+      <p>A interface mostra a temperatura do grão e a taxa de subida de temperatura (RoR) em tempo real, com o gráfico da torra atual sobre a última torra salva. Ela permite operar no modo manual, com a potência definida pelo operador, no modo automático, com um controlador PID, ou seguindo um perfil de torra. Os perfis são criados e editados na própria página, e cada torra pode ser baixada em CSV. Se a rede Wi-Fi não estiver disponível, o próprio torrador cria a sua rede, e a página continua acessível.</p>
+
+      <h2>A rotina de torra</h2>
+      <p>A parte central desta etapa foi a rotina automática, que faz a torra inteira. O torrador pré-aquece e avisa quando pode colocar o café. A carga é detectada pela queda brusca da temperatura quando o café frio entra na câmara. Depois do ponto de virada, quando a temperatura para de cair, a referência do controlador sobe em rampa, na RoR escolhida, até a temperatura final. Então a resistência desliga, o motor resfria os grãos e a página avisa que o café está pronto. Assim o controlador segue uma taxa de subida constante sem precisar derivar o sinal medido, que é ruidoso.</p>
+
+      <h2>Travas de segurança</h2>
+      <p>Além do intertravamento das placas, o firmware só libera a resistência se o motor estiver ligado e com tensão confirmada, o termopar estiver respondendo e a página tiver se comunicado recentemente. Qualquer falha desarma a resistência, que só volta a ligar pelo operador. Há ainda limite de sobretemperatura, resfriamento obrigatório e um watchdog que reinicia o microcontrolador se o programa travar.</p>
+
+      <h2>Próximo passo</h2>
+      <p>Instalar as placas na pipoqueira, conferir tudo e habilitar o controle completo.</p>
+    </div>
+  </article>
+</main>
+
+<section class="cta" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="rev"><a class="btn" href="./blog.html">← Voltar aos registros</a></div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <h5>O projeto</h5>
+        <p style="margin:0;max-width:34ch">Torrador de café de bancada instrumentado, desenvolvido na disciplina Oficina de Integração (ELE41), Engenharia Eletrônica, UTFPR Campus Curitiba.</p>
+      </div>
+      <div>
+        <h5>Equipe</h5>
+        <ul>
+          <li>Pedro Henrique Taschetto de Souza</li>
+          <li>Luiz Alberto Martins Prust</li>
+          <li>João Victor de Oliveira</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./blog.html">Registros</a></li>
+          <li><a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./js/main.js" defer></script>
+</body>
+</html>

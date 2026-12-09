@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semana 08 | Torrador de café automatizado</title>
+<meta name="description" content="Registro da oitava semana do projeto: conferência das placas, primeiro teste com lâmpada, correções da integração e torrador operando com o firmware completo.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="progresso"></div>
+
+<nav class="nav solido">
+  <a class="marca" href="./index.html">Torrador</a>
+  <div class="links">
+    <a href="./index.html">Início</a>
+    <a href="./blog.html" aria-current="page">Registros</a>
+    <a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a>
+  </div>
+</nav>
+
+<main class="wrap artigo">
+  <article>
+    <p class="rotulo rev">Registro · Semana 08</p>
+    <h1 class="display rev d1">Conferir, ligar e corrigir: o torrador funcionando</h1>
+    <p class="meta rev d2">Testes: conferência das placas, integração e firmware completo</p>
+
+    <figure class="capa rev d2">
+      <img src="./img/pipoqueira.jpg" alt="Pipoqueira elétrica, base do torrador" width="1200" height="900">
+    </figure>
+
+    <div class="rev d3">
+      <p>Esta foi a semana de juntar tudo. Antes de ligar qualquer coisa na tomada, cada placa foi conferida com o multímetro a partir de um mapa de conferência próprio: primeiro sem componentes, para procurar curtos entre trilhas, depois com os componentes e sem alimentação e, por fim, com os 24 V da fonte.</p>
+
+      <figure class="galeria-2">
+        <img src="./img/conferencia-caixa.jpeg" alt="Mapa de conferência da placa da caixa" width="1516" height="1573" loading="lazy">
+        <img src="./img/conferencia-placa-pipoqueira.jpeg" alt="Mapa de conferência da placa da pipoqueira" width="1600" height="1580" loading="lazy">
+      </figure>
+
+      <h2>Primeiro teste com lâmpada</h2>
+      <p>A primeira vez na rede foi com uma lâmpada incandescente no lugar da resistência. Assim dá para ver o acionamento sem risco: a lâmpada não acende com o motor desligado, o que confirma o intertravamento, e com o motor ligado ela acende durante a fração de cada segundo comandada pelo firmware. Só depois disso a resistência voltou para o lugar.</p>
+
+      <h2>O que só apareceu com o equipamento em uso</h2>
+      <p>Alguns problemas não aparecem na bancada. O servidor web pode segurar o programa por alguns segundos quando o celular está com sinal fraco, e o watchdog reiniciava a placa no meio da torra. Aumentamos o tempo do watchdog e criamos um vigia independente que desliga a resistência se o controle ficar parado por 300 ms. Também vimos que o celular com a tela apagada parava de se comunicar com a página e desarmava a resistência, então durante a rotina automática essa tolerância passou a ser de 5 minutos. E um módulo de termopar solto era lido como 0 °C válido, o que agora é tratado como falha.</p>
+
+      <h2>Gravação pelo Wi-Fi</h2>
+      <p>Com a placa instalada dentro da pipoqueira, abrir o equipamento para regravar o firmware deixou de ser prático. Agora o firmware é atualizado pela rede, com senha, e só com o torrador parado.</p>
+
+      <h2>Resultado</h2>
+      <p>Com o firmware completo habilitado, o torrador executa a torra inteira sozinho, do pré-aquecimento ao café pronto, controlado pelo celular. Ficam para depois o controle de rotação do motor, que agora é simples por ele ser de corrente contínua, a sonda de temperatura do ar e a sintonia do controlador a partir de um modelo do processo.</p>
+    </div>
+  </article>
+</main>
+
+<section class="cta" style="padding-top:4rem">
+  <div class="wrap">
+    <div class="rev"><a class="btn" href="./blog.html">← Voltar aos registros</a></div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <h5>O projeto</h5>
+        <p style="margin:0;max-width:34ch">Torrador de café de bancada instrumentado, desenvolvido na disciplina Oficina de Integração (ELE41), Engenharia Eletrônica, UTFPR Campus Curitiba.</p>
+      </div>
+      <div>
+        <h5>Equipe</h5>
+        <ul>
+          <li>Pedro Henrique Taschetto de Souza</li>
+          <li>Luiz Alberto Martins Prust</li>
+          <li>João Victor de Oliveira</li>
+        </ul>
+      </div>
+      <div>
+        <h5>Navegar</h5>
+        <ul>
+          <li><a href="./index.html">Início</a></li>
+          <li><a href="./blog.html">Registros</a></li>
+          <li><a href="https://github.com/Pedestrek/coffee-roaster">Repositório</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./js/main.js" defer></script>
+</body>
+</html>
